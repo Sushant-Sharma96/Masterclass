@@ -16,6 +16,10 @@ import type {
 
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
+/** Live ET API — set VITE_USE_LIVE_PROGRAMMES=true on Vercel when the proxy is ready. Until then, fixtures. */
+const USE_LIVE_PROGRAMMES =
+  import.meta.env.VITE_USE_LIVE_PROGRAMMES === "true";
+
 const ENDPOINTS: Record<ProgrammeCategory, string> = {
   virtual:
     "/api/et-programmes?action=courses_by_type&course_type=virtual&type=upcoming",
@@ -84,6 +88,16 @@ export async function getProgrammes(
 
   if (!options?.forceRefresh && isFresh && cached) {
     return { programmes: cached.programmes, source: cached.source };
+  }
+
+  if (!USE_LIVE_PROGRAMMES) {
+    const programmes = loadFixtureProgrammes(category);
+    cache.set(category, {
+      programmes,
+      fetchedAt: Date.now(),
+      source: "fixture",
+    });
+    return { programmes, source: "fixture" };
   }
 
   try {

@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/et-programmes",
+      "destination": "https://masterclass.economictimes.indiatimes.com/ajax_files/masterclass_v4_ajax.php"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
