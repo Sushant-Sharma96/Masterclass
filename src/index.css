@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0D1228;
+  --color-surface: #141B35;
+  --color-raised: #1C2545;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-gold: #C9A227;
+  --color-gold-2: #E8C97A;
+  --color-gold-dim: rgba(201, 162, 39, 0.25);
+  --color-cream: #F7F3EC;
+  --color-cream-2: #FBF8F2;
+  --color-cream-ink: #1A1714;
+  --color-cream-mut: #6B6157;
+  --color-cream-line: #E4DCCE;
+  --color-oxblood: #3A0F1A;
+  --color-oxblood-2: #250912;
+  --color-white: #F5F1E9;
+  --color-body: #C8D0E6;
+  --color-muted: #7A86A8;
+  --color-et-red: #D71920;
+  --color-green: #22C55E;
+
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html, body {
+    @apply bg-navy text-body font-sans antialiased selection:bg-gold/30 selection:text-white scroll-smooth;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Custom Film Grain Overlay (Subtle 3%) */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Scroll Snap Row for Drag and Snap Container */
+.snap-inline {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-inline > * {
+  scroll-snap-align: start;
+}
+
+/* Hide scrollbar for clean horizontal flows but keep scrollable functional catalog */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Hero Masters Wall — seamless bottom→top auto-scroll.
+   The track holds the portrait set twice; -50% lands exactly on the duplicate. */
+@keyframes hero-wall-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.hero-wall-track {
+  animation: hero-wall-scroll 50s linear infinite;
+  will-change: transform;
+}
+.hero-wall-track--offset {
+  animation: hero-wall-scroll 62s linear infinite;
+  animation-delay: -18s;
+}
+.hero-wall-track--offset2 {
+  animation: hero-wall-scroll 56s linear infinite;
+  animation-delay: -34s;
+}
+/* Pause the slow drift on hover for closer reading */
+.hero-wall:hover .hero-wall-track,
+.hero-wall:hover .hero-wall-track--offset,
+.hero-wall:hover .hero-wall-track--offset2 {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wall-track,
+  .hero-wall-track--offset,
+  .hero-wall-track--offset2 {
+    animation: none;
+  }
+}
+
+/* Masters compact wall — seamless horizontal auto-scroll (3 rows, alternating direction). */
+@keyframes masters-compact-scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes masters-compact-scroll-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.masters-compact-row--left {
+  animation-name: masters-compact-scroll-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.masters-compact-row--right {
+  animation-name: masters-compact-scroll-right;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.masters-compact-row--speed-55 {
+  animation-duration: 55s;
+}
+.masters-compact-row--speed-65 {
+  animation-duration: 65s;
+}
+.masters-compact-row--speed-75 {
+  animation-duration: 75s;
+}
+.masters-compact-wall:hover .masters-compact-row--left,
+.masters-compact-wall:hover .masters-compact-row--right {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .masters-compact-row--left,
+  .masters-compact-row--right {
+    animation: none;
+  }
+}
+
+/* Strategic Difference — slow Ken Burns on editorial portrait */
+@keyframes strategic-portrait-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+.strategic-portrait-ken-burns {
+  animation: strategic-portrait-ken-burns 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .strategic-portrait-ken-burns {
+    animation: none;
+  }
+}

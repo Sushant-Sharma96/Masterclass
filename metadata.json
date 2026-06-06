@@ -1,0 +1,6 @@
+{
+  "name": "ET Masterclass",
+  "description": "The premium, executive-education platform of The Economic Times. High-quality masterclasses, cinematic media formats, and elite interactive leadership training.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
