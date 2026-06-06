@@ -4,10 +4,11 @@
  */
 
 import type { VoiceTestimonial } from "../types/voice-testimonial";
+import { dummyLearnerAvatar } from "../lib/dummy-avatar";
 
 /**
  * Dummy learner testimonials — replace names, quotes and images with permissioned ET content.
- * Images use ET CDN placeholders until real learner headshots are approved.
+ * Portraits use generated dummy avatars (unique per person), not master/faculty photos.
  */
 export const voiceTestimonials: VoiceTestimonial[] = [
   {
@@ -17,8 +18,7 @@ export const voiceTestimonials: VoiceTestimonial[] = [
     name: "Rajit Talar",
     role: "Retired Petroleum Consultant",
     company: "IIT alumnus",
-    image:
-      "https://img.etb2bimg.com/files/retail_files/expert__picture_1684745493_94556.jpg",
+    image: dummyLearnerAvatar("learner-rajit-talar"),
     category: "Leadership",
   },
   {
@@ -28,8 +28,7 @@ export const voiceTestimonials: VoiceTestimonial[] = [
     name: "Dr. Girish Mahajan",
     role: "Senior VP",
     company: "HiMedia Laboratories",
-    image:
-      "https://img.etb2bimg.com/files/retail_files/expert_4594_picture_1684842982_82105.jpg",
+    image: dummyLearnerAvatar("learner-girish-mahajan"),
     category: "AI & Tech",
   },
   {
@@ -39,8 +38,7 @@ export const voiceTestimonials: VoiceTestimonial[] = [
     name: "Prerna Kapoor",
     role: "Associate Director",
     company: "Leading financial services firm",
-    image:
-      "https://img.etb2bimg.com/files/retail_files/expert__picture_1758197090_55709.jpg",
+    image: dummyLearnerAvatar("learner-prerna-kapoor"),
     category: "Strategy",
   },
   {
@@ -50,8 +48,7 @@ export const voiceTestimonials: VoiceTestimonial[] = [
     name: "Amitava Banerjee",
     role: "Senior Partner",
     company: "Growth Horizon Advisors",
-    image:
-      "https://img.etb2bimg.com/files/retail_files/expert__picture_1684744621_33205.jpg",
+    image: dummyLearnerAvatar("learner-amitava-banerjee"),
     category: "Finance",
   },
 ];

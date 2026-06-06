@@ -60,7 +60,7 @@ export function TestimonialCard({
             referrerPolicy="no-referrer"
             loading="lazy"
             onError={() => setImageFailed(true)}
-            className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.02] saturate-[1.03] sepia-[0.04]"
+            className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.02] saturate-[0.95]"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#f0ebe3] via-cream to-[#e8dcc8]">
