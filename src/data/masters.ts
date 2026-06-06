@@ -53,7 +53,7 @@ const roster: Omit<Master, "cardWidth">[] = [
     tier: "legend",
     category: "Marketing",
     image:
-      "https://img.etb2bimg.com/files/retail_files/expert__picture_1758197616_89985.jpg",
+      "https://img1.wsimg.com/isteam/ip/a53b688c-293a-4784-a01f-75c9461a886a/kotler-ems-1.png",
   },
   {
     id: "m4",
@@ -73,7 +73,7 @@ const roster: Omit<Master, "cardWidth">[] = [
     tier: "guru",
     category: "Marketing",
     image:
-      "https://img.etb2bimg.com/files/retail_files/expert_4580_picture_1684839118_75185.jpg",
+      "https://i.marketingprofs.com/assets/images/articles/lg/230713-podcast-David-Aaker-lg.jpg",
   },
   {
     id: "m6",

@@ -11,7 +11,9 @@ import FindYourPath from "../components/sections/find-your-path";
 import ProgramGrid from "../components/sections/program-grid";
 import ForBusiness from "../components/sections/for-business";
 import MastersRow from "../components/sections/masters-row";
+import GrandMasters from "../components/sections/grand-masters";
 import WhyEt from "../components/sections/why-et";
+import StrategicEdge from "../components/sections/strategic-edge";
 import Outcomes from "../components/sections/outcomes";
 import Testimonials from "../components/sections/testimonials";
 import CustomExecEd from "../components/sections/custom-exec-ed";
@@ -28,13 +30,19 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-      <TrustBar />
+      
       <ProgramGrid />
       <MastersRow />
+      
+      <GrandMasters />
+      
+      <StrategicEdge />
+      
+      
+      <TrustBar />
       <FindYourPath />
       
       <LearningPathways />
-      
       <WhyEt />
       <ForBusiness />
       <Outcomes />

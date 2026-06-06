@@ -8,15 +8,10 @@ import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } fr
 import Container from "../layout/container";
 import PortraitCard from "../media/portrait-card";
 import Reveal from "../motion/Reveal";
+import StatRow from "../editorial/stat-row";
+import { PLATFORM_STATS } from "../../data/platform-stats";
 import { masters } from "../../data/masters";
 import { Master } from "../../types/content";
-
-const STATS = [
-  { value: "100K+", label: "Professionals reached" },
-  { value: "500+", label: "Sessions conducted" },
-  { value: "500+", label: "Speakers & experts" },
-  { value: "4 Lakh+", label: "Learners engaged" },
-];
 
 // Final gold-italic headline word — calm faded cross-dissolve, looping.
 const HEADLINE_WORDS = [
@@ -155,21 +150,9 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          {/* Understated stats — four equal columns, baseline-aligned, equal-height hairlines */}
-          <Reveal delay={0.24} className="w-full mt-8">
-            <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 pt-6 max-w-xl">
-              {STATS.map((s) => (
-                <div
-                  key={s.label}
-                  className="flex flex-col gap-1.5 px-4 first:pl-0 border-white/10 even:border-l sm:border-l sm:first:border-l-0"
-                >
-                  <span className="font-serif text-[22px] leading-none text-white">{s.value}</span>
-                  <span className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted leading-tight">
-                    {s.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+          {/* Platform stats — value over gold label, hairline grid */}
+          <Reveal delay={0.24} className="mt-8 w-full max-w-2xl">
+            <StatRow stats={PLATFORM_STATS} variant="inline" />
           </Reveal>
 
           {/* CTAs — always visible (no scroll-triggered reveal) */}
