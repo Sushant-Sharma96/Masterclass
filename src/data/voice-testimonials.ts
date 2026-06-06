@@ -8,7 +8,7 @@ import { dummyLearnerAvatar } from "../lib/dummy-avatar";
 
 /**
  * Dummy learner testimonials — replace names, quotes and images with permissioned ET content.
- * Portraits use generated dummy avatars (unique per person), not master/faculty photos.
+ * Portraits use realistic stock learner photos (not master/faculty imagery) until ET supplies real headshots.
  */
 export const voiceTestimonials: VoiceTestimonial[] = [
   {
