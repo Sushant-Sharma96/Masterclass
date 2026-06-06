@@ -150,13 +150,13 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          {/* Platform stats — value over gold label, hairline grid */}
-          <Reveal delay={0.24} className="mt-8 w-full max-w-2xl">
+          {/* Platform stats — editorial hairline row (reference layout) */}
+          <Reveal delay={0.24} className="mt-8 w-full">
             <StatRow stats={PLATFORM_STATS} variant="inline" />
           </Reveal>
 
           {/* CTAs — always visible (no scroll-triggered reveal) */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 w-full sm:w-auto mt-12">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 w-full sm:w-auto mt-8">
             <a href="/programmes" className="w-full sm:w-auto">
               <button className="w-full inline-flex items-center justify-center rounded-full bg-cream px-8 py-3 font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-cream-ink transition-colors duration-300 hover:bg-cream-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 cursor-pointer">
                 Explore Programs
