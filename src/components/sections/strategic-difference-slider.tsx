@@ -70,10 +70,10 @@ export default function StrategicDifferenceSlider({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="shrink-0">
-        {/* Fixed 4:5 frame — aspect-[4/5] (not arbitrary CSS prop) locks identical crop per master */}
+      <div className="flex shrink-0 flex-col">
+        {/* Fixed 4:5 frame — height capped so left column balances the proof grid */}
         <motion.div
-          className="relative w-full max-h-[26rem] overflow-hidden rounded-sm bg-[#141b35] aspect-[4/5]"
+          className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#141b35] lg:aspect-auto lg:h-[22.5rem] lg:shrink-0"
           initial={{
             opacity: shouldReduceMotion ? 1 : 0,
             scale: shouldReduceMotion ? 1 : 0.98,
@@ -173,7 +173,7 @@ export default function StrategicDifferenceSlider({
         </motion.div>
 
         <div
-          className="mt-4 flex items-center justify-center gap-2"
+          className="mt-3 flex items-center justify-center gap-2"
           role="tablist"
           aria-label="Choose master"
         >
@@ -199,7 +199,7 @@ export default function StrategicDifferenceSlider({
 
       <a
         href="#masters"
-        className="group mt-auto inline-flex shrink-0 items-center gap-2 self-start pt-6 font-sans text-sm text-gold-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+        className="group mt-auto inline-flex shrink-0 items-center gap-2 self-start pt-4 font-sans text-sm text-gold-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
       >
         <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:after:scale-x-100 motion-reduce:after:scale-x-100">
           Explore the Masters

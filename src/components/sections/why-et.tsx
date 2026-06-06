@@ -31,12 +31,12 @@ const PILLARS = [
   },
 ];
 
-/** Shared eyebrow spacing — both columns share one grid row for baseline alignment. */
-const EYEBROW_CLASS = "mb-0";
+/** Matched eyebrow row — both columns share identical height + spacing. */
+const EYEBROW_ROW = "mb-5 flex h-5 shrink-0 items-center";
 
 function ProofHeading() {
   return (
-    <div className="flex max-w-3xl flex-col gap-3 md:gap-4">
+    <div className="flex max-w-3xl flex-col gap-4">
       <h2 className="font-serif text-3xl font-medium leading-[1.1] tracking-tight text-balance text-white md:text-4xl lg:text-5xl">
         Built for{" "}
         <span className="font-serif font-normal italic tracking-normal text-gold-2">
@@ -59,43 +59,37 @@ export default function WhyEt() {
       className="relative border-b border-hairline py-16 lg:py-24"
     >
       <Container className="max-w-[1365px]">
-        {/*
-          2-row grid on lg: row 1 = matched eyebrows, row 2 = portrait + proof
-          (portrait top aligns with heading; CTA + proof grid bottom-aligned via mt-auto)
-        */}
-        <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-stretch lg:gap-x-16 lg:gap-y-4 xl:gap-x-20">
-          <div className="lg:col-span-5 lg:row-start-1">
-            <Eyebrow dot="gold" className={EYEBROW_CLASS}>
-              Learn from the best
-            </Eyebrow>
+        <div className="grid grid-cols-1 items-stretch gap-y-12 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0 xl:gap-x-14">
+          <div className="flex flex-col lg:col-span-5">
+            <div className={EYEBROW_ROW}>
+              <Eyebrow dot="gold">Learn from the best</Eyebrow>
+            </div>
+            <StrategicDifferenceSlider className="min-h-0 flex-1" />
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1">
-            <Eyebrow dot="live" className={EYEBROW_CLASS}>
-              Architected Quality
-            </Eyebrow>
-          </div>
+          <div className="flex flex-col lg:col-span-6 lg:col-start-7">
+            <div className={EYEBROW_ROW}>
+              <Eyebrow dot="live">Architected Quality</Eyebrow>
+            </div>
 
-          <div className="flex min-h-0 flex-col lg:col-span-5 lg:row-start-2">
-            <StrategicDifferenceSlider className="h-full min-h-0" />
-          </div>
-
-          <div className="flex min-h-0 flex-col lg:col-span-6 lg:col-start-7 lg:row-start-2">
-            <div className="flex h-full min-h-0 flex-col">
+            <div className="flex min-h-0 flex-1 flex-col">
               <Reveal delay={0.05} className="shrink-0">
                 <ProofHeading />
               </Reveal>
 
               <RevealStagger
-                className="mt-auto grid shrink-0 grid-cols-1 sm:grid-cols-2 sm:gap-x-8"
+                className="mt-8 grid shrink-0 grid-cols-1 border-t border-hairline sm:grid-cols-2 lg:mt-auto lg:pt-2"
                 staggerDelay={0.08}
               >
                 {PILLARS.map((point, index) => (
                   <RevealStaggerItem
                     key={point.title}
                     className={cn(
-                      "border-t border-hairline py-5 sm:py-6",
-                      index % 2 === 1 && "sm:border-l sm:pl-8",
+                      "py-6 sm:py-7",
+                      index < 2 && "border-b border-hairline",
+                      index % 2 === 0 && "sm:border-r sm:pr-8",
+                      index % 2 === 1 && "sm:pl-8",
+                      index < PILLARS.length - 1 && "max-sm:border-b max-sm:border-hairline",
                     )}
                   >
                     <h3 className="font-serif text-base font-medium text-cream md:text-lg">

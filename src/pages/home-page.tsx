@@ -29,12 +29,14 @@ export default function HomePage() {
     <main>
       <Hero />
       <TrustBar />
-      <LearningPathways />
-      <FindYourPath />
       <ProgramGrid />
-      <ForBusiness />
       <MastersRow />
+      <FindYourPath />
+      
+      <LearningPathways />
+      
       <WhyEt />
+      <ForBusiness />
       <Outcomes />
       <Testimonials />
       <CustomExecEd />
